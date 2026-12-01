@@ -60,7 +60,7 @@ class MwConfig:
     MediaWiki and docker configuration for a Single Wiki
     """
 
-    version: str = "1.43.11"
+    version: str = "1.43.13"
     smw_version: Optional[str] = None
     extensionNameList: Optional[List[str]] = field(
         default_factory=lambda: [
@@ -574,10 +574,10 @@ class MwClusterConfig(MwConfig):
     versions: Optional[List[str]] = field(
         default_factory=lambda: [
             "1.39.17",
-            "1.43.11",
+            "1.43.13",
             "1.44.6",
-            "1.45.6",
-            "1.46.2",
+            "1.45.8",
+            "1.46.4",
         ]
     )
     base_port: int = 9080

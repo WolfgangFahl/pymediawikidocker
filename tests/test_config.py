@@ -27,7 +27,7 @@ class TestConfig(Basetest):
         """
         mwClusterConfig = MwClusterConfig()
         expected = {
-            "version": "1.43.11",
+            "version": "1.43.13",
             "smw_version": None,
             "extensionNameList": [
                 "Admin Links",
@@ -62,7 +62,7 @@ class TestConfig(Basetest):
             "debug": False,
             "verbose": True,
             "wikiId": None,
-            "versions": ["1.39.17", "1.43.11", "1.44.6", "1.45.6", "1.46.2"],
+            "versions": ["1.39.17", "1.43.13", "1.44.6", "1.45.8", "1.46.4"],
             "base_port": 9080,
             "gid": 33,
             "uid": 33,
