@@ -34,6 +34,7 @@ extensions:
     REL1_44: "3.9.4"
     REL1_45: "3.9.4"
     REL1_46: "3.9.4"
+    REL1_47: "3.9.4"
   wikidata_id: Q21676223
 - name: Cite
   url: https://www.mediawiki.org/wiki/Extension:Cite
@@ -85,6 +86,7 @@ extensions:
     REL1_44: "1.8.1"
     REL1_45: "1.8.1"
     REL1_46: "1.8.1"
+    REL1_47: "1.8.1"
   wikidata_id: Q21677041
   since: '2008-02-19T00:00:00'
 - name: Diagrams
@@ -102,6 +104,7 @@ extensions:
     REL1_44: "1.0.0"
     REL1_45: "1.0.0"
     REL1_46: "1.0.0"
+    REL1_47: "1.0.0"
 - name: DjVu
   url: https://www.mediawiki.org/wiki/Manual:How_to_use_DjVu_with_MediaWiki
   purpose: Render DjVu graphics

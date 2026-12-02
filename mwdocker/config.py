@@ -578,6 +578,7 @@ class MwClusterConfig(MwConfig):
             "1.44.6",
             "1.45.8",
             "1.46.4",
+            "1.47.0",
         ]
     )
     base_port: int = 9080

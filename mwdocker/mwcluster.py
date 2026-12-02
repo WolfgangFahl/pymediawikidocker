@@ -35,6 +35,7 @@ class MediaWikiCluster(object):
     # 2025-12-18 1.39.17 is also out in docker images
     # 2026-10-06 Security and maintenance release: 1.43.11 / 1.45.6 / 1.46.2 - 1.35.13 dropped
     # 2026-12-01 Maintenance release: 1.43.13 / 1.45.8 / 1.46.4 - supersedes 1.43.12 / 1.45.7 / 1.46.3
+    # 2026-12-02 1.47.0 LTS addition for testing - default stays 1.43.13 until SMW supports 1.47
 
     def __init__(self, config: MwClusterConfig, args: Namespace = None):
         """
