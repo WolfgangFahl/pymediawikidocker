@@ -183,6 +183,17 @@ class MediaWikiCluster(object):
             appConfig.db_container_name = (
                 self.args.db_container_name if self.args else None
             )
+        else:
+            # names derived from the default version are derived again from
+            # the version of this application - an explicit -cn or an
+            # external -dcn is kept - see #127
+            derived_name = f"{self.config.prefix}-{self.config.getShortVersion()}"
+            base_name = self.config.container_base_name
+            if base_name is None or base_name == derived_name:
+                appConfig.container_base_name = None
+            db_name = self.config.db_container_name
+            if db_name is None or db_name == f"{derived_name}-db":
+                appConfig.db_container_name = None
         appConfig.__post_init__()
         mwApp = DockerApplication(config=appConfig)
         return mwApp

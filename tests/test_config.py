@@ -5,10 +5,12 @@ Created on 2023-04-06
 """
 
 import json
+import tempfile
 
 from basemkit.basetest import Basetest
 
 from mwdocker.config import Host, MwClusterConfig, MwConfig
+from mwdocker.mwcluster import MediaWikiCluster
 from mwdocker.mwdocker_cmd import MediaWikiDockerCmd
 from mwdocker.version import Version
 
@@ -136,3 +138,27 @@ class TestConfig(Basetest):
             if debug:
                 print(f"{length} bytes:{len(rp)} chars:{rp}")
             self.assertEqual(chars, len(rp))
+
+    def test_single_version_container_name(self):
+        """
+        test that a single version cluster derives the container names
+        from the application version and keeps an explicit name - see #127
+        """
+        with tempfile.TemporaryDirectory() as docker_path:
+            for argv, expected_name, expected_db in [
+                (["-vl", "1.47.0"], "mw-147", "mw-147-db"),
+                (["-vl", "1.47.0", "-cn", "mywiki"], "mywiki", "mywiki-db"),
+                (["-vl", "1.39.17", "1.47.0"], None, None),
+            ]:
+                cmd = MediaWikiDockerCmd(version=Version)
+                config = cmd.getMwConfig(argv + ["-dp", docker_path])
+                cluster = MediaWikiCluster(config)
+                count = len(config.versions)
+                for i, version in enumerate(config.versions):
+                    app = cluster.getDockerApplication(i, count, version)
+                    name = expected_name or f"mw-{app.config.shortVersion}"
+                    db = expected_db or f"{name}-db"
+                    if self.debug:
+                        print(f"{argv}: {app.config.container_base_name}")
+                    self.assertEqual(name, app.config.container_base_name)
+                    self.assertEqual(db, app.config.db_container_name)
