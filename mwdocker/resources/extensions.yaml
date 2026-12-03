@@ -127,6 +127,7 @@ extensions:
   giturl: https://github.com/wikimedia/mediawiki-extensions-Graph
   wikidata_id: Q21677460
   since: '2014-05-02T00:00:00'
+  until: '144'
   require_once_until: '127'
 - name: Header Tabs
   url: https://www.mediawiki.org/wiki/Extension:Header_Tabs
