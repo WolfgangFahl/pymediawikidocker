@@ -923,13 +923,16 @@ class DockerApplication(object):
                 if self.config.debug:
                     print(f"network connect hint: {ex}", file=sys.stderr)
 
-    def start(self, forceRebuild: bool = False, withInitDB=True):
+    def start(self, forceRebuild: bool = False, withInitDB=True) -> bool:
         """
         start my containers
 
         Args:
             forceRebuild (bool): if True force rebuilding
             withInitDB (bool): if True intialize my database
+
+        Returns:
+            bool: False if the database connection failed - see #128
         """
         self.up(forceRebuild=forceRebuild)
         if self.config.has_external_db:
@@ -950,13 +953,20 @@ class DockerApplication(object):
                     "--grant",
                 )
             dbStatus = self.checkDBConnection()
-            if dbStatus.ok:
-                # run the mediawiki setup including composer based extensions
-                self.setupMediaWiki()
+            if not dbStatus.ok:
+                reason = f": {dbStatus.ex}" if dbStatus.ex else ""
+                print(
+                    f"MediaWiki {self.config.container_base_name} setup failed - {dbStatus.msg} failed after {dbStatus.attempts} attempts{reason}",
+                    file=sys.stderr,
+                )
+                return False
+            # run the mediawiki setup including composer based extensions
+            self.setupMediaWiki()
         if self.config.verbose:
             print(
                 f"MediaWiki {self.config.container_base_name} is ready at {self.config.full_url}"
             )
+        return True
 
     def setupMediaWiki(self):
         """

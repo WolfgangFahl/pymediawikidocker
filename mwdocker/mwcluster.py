@@ -98,8 +98,11 @@ class MediaWikiCluster(object):
 
         for version in self.config.versions:
             mwApp = self.apps[version]
-            mwApp.start(forceRebuild=forceRebuild, withInitDB=withInitDB)
-        return 0
+            started = mwApp.start(forceRebuild=forceRebuild, withInitDB=withInitDB)
+            if not started:
+                # see #128
+                exitCode = 1
+        return exitCode
 
     def down(self, forceRebuild: bool = False):
         """

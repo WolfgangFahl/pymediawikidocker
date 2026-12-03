@@ -6,10 +6,12 @@ Created on 2023-04-06
 
 import json
 import tempfile
+from unittest.mock import patch
 
 from basemkit.basetest import Basetest
 
 from mwdocker.config import Host, MwClusterConfig, MwConfig
+from mwdocker.docker import DBStatus, DockerApplication
 from mwdocker.mwcluster import MediaWikiCluster
 from mwdocker.mwdocker_cmd import MediaWikiDockerCmd
 from mwdocker.version import Version
@@ -162,3 +164,36 @@ class TestConfig(Basetest):
                         print(f"{argv}: {app.config.container_base_name}")
                     self.assertEqual(name, app.config.container_base_name)
                     self.assertEqual(db, app.config.db_container_name)
+
+    def test_start_exit_code(self):
+        """
+        test that a failed database connection gives exit code 1
+        and skips the MediaWiki setup - see #128
+        """
+        with tempfile.TemporaryDirectory() as docker_path:
+            for db_ok, expected_exit_code, expected_setups in [
+                (False, 1, 0),
+                (True, 0, 1),
+            ]:
+                cmd = MediaWikiDockerCmd(version=Version)
+                config = cmd.getMwConfig(["-vl", "1.47.0", "-dp", docker_path, "-q"])
+                cluster = MediaWikiCluster(config)
+                cluster.apps["1.47.0"] = cluster.getDockerApplication(0, 1, "1.47.0")
+                db_status = DBStatus(
+                    attempts=1,
+                    max_tries=9,
+                    ok=db_ok,
+                    msg="SQL-Connection test",
+                    ex=None if db_ok else Exception("1045 Access denied"),
+                )
+                with (
+                    patch.object(MediaWikiCluster, "checkDocker", return_value=0),
+                    patch.object(DockerApplication, "up"),
+                    patch.object(
+                        DockerApplication, "checkDBConnection", return_value=db_status
+                    ),
+                    patch.object(DockerApplication, "setupMediaWiki") as setup,
+                ):
+                    exit_code = cluster.start()
+                self.assertEqual(expected_exit_code, exit_code)
+                self.assertEqual(expected_setups, setup.call_count)
