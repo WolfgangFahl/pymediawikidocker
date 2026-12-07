@@ -773,6 +773,7 @@ class DockerApplication(object):
             "disable_sudo.sh",
             "install_djvu.sh",
             "plantuml.sh",
+            "bash_messages",
             "upload.ini",
             "my.cnf",
         ]:

@@ -143,6 +143,7 @@ class TestInstall(Basetest):
                 "wiki.sql",
                 "composer.local.json",
                 "plantuml.sh",
+                "bash_messages",
             ]:
                 fpath = f"{epath}/{fname}"
                 self.assertTrue(os.path.isfile(fpath), fpath)
