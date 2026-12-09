@@ -37,7 +37,12 @@ color_msg() {
   local l_color="$1"
   local l_msg="$2"
   local l_fd="${3:-1}"
-  echo -e "${l_color}${l_msg}${endColor}" >&"$l_fd"
+  # colors only on a terminal, plain text for logs, pipes and callers like the Diagrams extension
+  if [ -t "$l_fd" ]; then
+    echo -e "${l_color}${l_msg}${endColor}" >&"$l_fd"
+  else
+    echo -e "${l_msg}" >&"$l_fd"
+  fi
 }
 
 #
