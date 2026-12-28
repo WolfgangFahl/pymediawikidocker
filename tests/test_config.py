@@ -31,7 +31,7 @@ class TestConfig(Basetest):
         """
         mwClusterConfig = MwClusterConfig()
         expected = {
-            "version": "1.43.14",
+            "version": "1.43.15",
             "smw_version": None,
             "extensionNameList": [
                 "Admin Links",
@@ -66,7 +66,7 @@ class TestConfig(Basetest):
             "debug": False,
             "verbose": True,
             "wikiId": None,
-            "versions": ["1.39.17", "1.43.14", "1.44.6", "1.45.9", "1.46.5", "1.47.1"],
+            "versions": ["1.39.17", "1.43.15", "1.44.6", "1.45.10", "1.46.6", "1.47.2"],
             "base_port": 9080,
             "gid": 33,
             "uid": 33,
@@ -148,9 +148,9 @@ class TestConfig(Basetest):
         """
         with tempfile.TemporaryDirectory() as docker_path:
             for argv, expected_name, expected_db in [
-                (["-vl", "1.47.1"], "mw-147", "mw-147-db"),
-                (["-vl", "1.47.1", "-cn", "mywiki"], "mywiki", "mywiki-db"),
-                (["-vl", "1.39.17", "1.47.1"], None, None),
+                (["-vl", "1.47.2"], "mw-147", "mw-147-db"),
+                (["-vl", "1.47.2", "-cn", "mywiki"], "mywiki", "mywiki-db"),
+                (["-vl", "1.39.17", "1.47.2"], None, None),
             ]:
                 cmd = MediaWikiDockerCmd(version=Version)
                 config = cmd.getMwConfig(argv + ["-dp", docker_path])
@@ -176,9 +176,9 @@ class TestConfig(Basetest):
                 (True, 0, 1),
             ]:
                 cmd = MediaWikiDockerCmd(version=Version)
-                config = cmd.getMwConfig(["-vl", "1.47.1", "-dp", docker_path, "-q"])
+                config = cmd.getMwConfig(["-vl", "1.47.2", "-dp", docker_path, "-q"])
                 cluster = MediaWikiCluster(config)
-                cluster.apps["1.47.1"] = cluster.getDockerApplication(0, 1, "1.47.1")
+                cluster.apps["1.47.2"] = cluster.getDockerApplication(0, 1, "1.47.2")
                 db_status = DBStatus(
                     attempts=1,
                     max_tries=9,

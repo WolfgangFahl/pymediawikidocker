@@ -37,6 +37,7 @@ class MediaWikiCluster(object):
     # 2026-12-01 Maintenance release: 1.43.13 / 1.45.8 / 1.46.4 - supersedes 1.43.12 / 1.45.7 / 1.46.3
     # 2026-12-02 1.47.0 LTS addition for testing - default stays 1.43.13 until SMW supports 1.47
     # 2026-12-17 Security and maintenance release: 1.43.14 / 1.45.9 / 1.46.5 / 1.47.1
+    # 2026-12-23 Maintenance release: 1.43.15 / 1.45.10 / 1.46.6 / 1.47.2 - 1.45.10 expected to be the last 1.45
 
     def __init__(self, config: MwClusterConfig, args: Namespace = None):
         """
